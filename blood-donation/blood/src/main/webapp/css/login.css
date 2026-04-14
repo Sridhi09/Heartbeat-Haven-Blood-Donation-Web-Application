@@ -1,0 +1,170 @@
+@charset "UTF-8";
+@import url('home.css'); /* Import the base theme */
+
+body {
+    background-color: var(--light-grey); /* Ensure body background is consistent */
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Full viewport height */
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+    margin-top: 60px; /* Offset for fixed header */
+    margin-bottom: 60px; /* Offset for fixed footer */
+    
+}
+
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../images/login_bg.webp') no-repeat center center/cover; /* Example background image */
+    filter: brightness(0.6); /* Darken the background image */
+    z-index: -1; /* Send to back */
+}
+
+.login-box {
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.95); /* Slightly transparent white */
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-medium);
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.login-box .close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: #666;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.login-box .close-btn:hover {
+    color: var(--primary-red);
+}
+
+.login-box h2 {
+    color: var(--primary-red);
+    margin-bottom: 25px;
+    font-size: 2.2rem;
+}
+
+.input-container {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 12px 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--dark-text);
+    background-color: #fcfcfc;
+}
+
+.input-container label {
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    color: #999;
+    font-size: 1rem;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.input-container input:focus + label,
+.input-container input:not(:placeholder-shown) + label {
+    top: -10px;
+    left: 5px;
+    font-size: 0.75rem;
+    color: var(--primary-red);
+    background-color: #fff;
+    padding: 0 5px;
+    border-radius: 4px;
+}
+
+.input-container input:focus {
+    border-color: var(--primary-red);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.2);
+    outline: none;
+}
+
+.error-message {
+    color: var(--primary-red);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    text-align: left;
+}
+
+.captcha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.captchaImage {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    height: 40px; /* Adjust height as needed */
+    width: 120px; /* Adjust width as needed */
+    object-fit: cover;
+}
+
+.refreshCaptcha {
+    font-size: 1.5rem;
+    color: var(--secondary-blue);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.refreshCaptcha:hover {
+    color: var(--primary-red);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    margin-top: 15px;
+    background: var(--primary-red);
+    border-radius: 5px;
+    cursor: pointer;
+	transition: 0.3s ease;
+}
+
+.login-btn:hover {
+	background: #ad3523;
+}
+
+p {
+    margin-top: 25px;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+p a {
+    color: var(--secondary-blue);
+    font-weight: 600;
+}
+
+p a:hover {
+    color: var(--primary-red);
+}

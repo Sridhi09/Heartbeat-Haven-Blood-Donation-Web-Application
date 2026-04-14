@@ -1,0 +1,90 @@
+@charset "UTF-8";
+
+body {
+	font-family: Arial, sans-serif;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	height: 100vh;
+	background-image: url(../images/request.jpg);
+	background-size: cover;
+}
+
+/*.form-container {
+	
+}*/
+
+.form-container {
+	background-color: white;
+	border-radius: 10px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+	text-align: center;
+	position: relative;
+	margin-left: 15%;
+}
+
+.request-box {
+	padding: 40px;
+	border-style: outset;
+	box-shadow: 6PX 4px 6px rgba(1, 1, 1, 1);
+	width: 430px;
+	border-radius: 10px;
+}
+
+.form-container h1 {
+	margin-bottom: 20px;
+	color: #ff5f5f;
+}
+
+.form-group {
+	margin-bottom: 15px;
+	text-align: left;
+}
+
+.form-group label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: bold;
+}
+
+.form-group input, .form-group select {
+	width: 93%;
+	padding: 10px;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+}
+
+.form-group select {
+	width: 99%;
+}
+
+.form-group input:focus, .form-group select:focus {
+	outline: none;
+	border-color: #ff5f5f;
+}
+
+.submit-btn {
+	background-color: #ff5f5f;
+	color: white;
+	padding: 10px 20px;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	font-size: 16px;
+}
+
+.submit-btn:hover {
+	background-color: #e04848;
+}
+
+.close-btn {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	background: none;
+	border: none;
+	color: black;
+	font-size: 1.5rem;
+	cursor: pointer;
+}

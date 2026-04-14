@@ -1,0 +1,67 @@
+@charset "UTF-8";
+@import url('home.css'); /* Import the base theme */
+
+.container{
+	padding: 12px;
+}
+
+.container h1 {
+    color: var(--primary-red);
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2.8rem;
+    padding-top: 6%;
+}
+
+.container .tagline {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--secondary-blue);
+    margin-bottom: 40px;
+}
+
+.content-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: var(--light-grey);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+}
+
+.content-section h2 {
+    color: var(--secondary-blue);
+    margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+.content-section p {
+    line-height: 1.8;
+    color: var(--dark-text);
+}
+
+.developer-list {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.developer-list li {
+    background-color: var(--primary-red);
+    color: var(--light-text);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: var(--shadow-light);
+}
+
+@media (max-width: 768px) {
+    .developer-list {
+        flex-direction: column;
+        align-items: center;
+    }
+}

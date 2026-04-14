@@ -1,0 +1,219 @@
+@charset "UTF-8";
+@import url('home.css');
+
+.container {
+    max-width: 1200px; /* Slightly wider container for the table */
+    margin: 120px auto 60px auto; /* Adjust top margin for fixed header */
+    padding: 30px;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+}
+
+.container h1 {
+    text-align: center;
+    color: var(--primary-red);
+    margin-bottom: 20px; /* Adjusted margin */
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px; /* Space between filter elements */
+    margin-bottom: 30px;
+    align-items: center;
+}
+
+.filters label {
+    font-weight: 600;
+    color: var(--dark-text);
+    padding-left: 30px;
+}
+
+.filters select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--dark-text);
+    background-color: #fcfcfc;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.filters select:focus {
+    border-color: var(--primary-red);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.2);
+    outline: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: var(--shadow-light); /* Added shadow for table */
+    border-radius: var(--border-radius);
+    overflow: hidden; /* Ensures border-radius applies to table */
+}
+
+table thead {
+    background-color: var(--secondary-blue);
+    color: var(--light-text);
+}
+
+table th,
+table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee; /* Lighter border for rows */
+}
+
+table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #808080; /* Zebra striping */
+}
+
+table tbody tr:hover {
+    background-color: #c0c0c0; /* Hover effect for rows */
+}
+
+.blood-units {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center the unit count */
+    height: 100%; /* Ensure it takes full cell height */
+}
+
+.blood-entry {
+    background-color: var(--accent-green); /* Green for blood units */
+    color: var(--light-text);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Action button in table */
+table .close-btn { /* Renamed class for clarity or adjusted existing one */
+    background-color: var(--primary-red);
+    color: var(--light-text);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 0.9rem;
+}
+
+table .close-btn:hover {
+    background-color: #c22f3b;
+    transform: translateY(-1px);
+}
+
+.btn-center .close-btn {
+    text-align: center;
+    padding: 10px 20px;
+	border: none;
+	border-radius: 5px;
+	color: white;
+	cursor: pointer;
+	font-size: 0.9rem;
+    margin-top: 40px;
+    background-color: #f0ad4e;
+    margin-left: 46.5%;
+}
+
+.btn-center .close-btn:hover{
+	background-color: #ff8000;
+}
+
+/* Specific styling for the disabled blood group select */
+#bloodGroup[disabled] {
+    opacity: 0.7;
+    cursor: not-allowed;
+    background-color: #e9ecef; /* Light grey for disabled state */
+    color: #6c757d; /* Darker text for disabled state */
+    box-shadow: none;
+}
+
+/* No results message */
+.container p {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 1.1rem;
+    color: var(--dark-text);
+}
+
+
+/* Responsive adjustments for table */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        margin-top: 100px;
+    }
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+    tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+    }
+    td {
+        border: none;
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+    }
+    td:before {
+        position: absolute;
+        top: 0;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: 600;
+        color: var(--secondary-blue);
+    }
+    /* Label the data */
+    td:nth-of-type(1):before { content: "Hospital Name:"; }
+    td:nth-of-type(2):before { content: "Address:"; }
+    td:nth-of-type(3):before { content: "Contact:"; }
+    td:nth-of-type(4):before { content: "Email:"; }
+    td:nth-of-type(5):before { content: "Units:"; }
+    td:nth-of-type(6):before { content: "Action:"; }
+
+    .blood-units {
+        justify-content: flex-end; /* Align units to the right in stacked view */
+    }
+}
+
+@media (max-width: 480px) {
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filters select {
+        width: 100%;
+    }
+    td:before {
+        width: 35%; /* Adjust label width for smaller screens */
+        padding-right: 5px;
+    }
+    td {
+        padding-left: 40%;
+    }
+}

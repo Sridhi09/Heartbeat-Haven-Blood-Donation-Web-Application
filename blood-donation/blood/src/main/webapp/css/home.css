@@ -1,0 +1,552 @@
+@charset "UTF-8";
+
+/* Global Resets & Typography */
+:root {
+    --primary-red: #e63946;
+    --secondary-blue: #1d3557; /* Retain for other elements if needed */
+    --light-grey: #f4f7f6;
+    --dark-text: #333;
+    --light-text: #fff;
+    --accent-green: #2ecc71; /* A fresh green for accents */
+    --gradient-overlay: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 100%);
+    --shadow-light: 0 4px 15px rgba(0,0,0,0.08);
+    --shadow-medium: 0 8px 25px rgba(0,0,0,0.15);
+    --footer-dark-bg: #121212; /* Very dark grey, close to black */
+    --copyright-dark-bg: #0a0a0a; /* Even darker for the copyright bar */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Modern, clean sans-serif */
+    color: var(--dark-text);
+    background-color: var(--light-grey);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent horizontal scroll issues */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif; /* Elegant serif for headings */
+    color: var(--light-text); /* Default to white for hero sections */
+    margin-bottom: 0.5em;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+/* Header/Navbar - Styled like Serene Escapes' top bar */
+.navbar {
+    background-color: rgba(0, 0, 0, 0.84); /* Semi-transparent dark background */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+.header-logo {
+    color: var(--light-text);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    /* Current logo image from home.jpeg for consistency */
+    background-image: url("../images/home.jpeg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center left;
+    padding-left: 60px; /* Space for logo image */
+    height: 50px; /* Adjust height to fit header */
+    display: flex;
+    align-items: center;
+}
+.header-logo a {
+    color: inherit;
+}
+
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav ul li {
+    margin-left: 30px;
+}
+
+.main-nav ul li a {
+    color: var(--light-text);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 5px; /* For underline effect */
+}
+
+.main-nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-red); /* Red underline */
+    bottom: 0;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+.main-nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* Hero Sections - Mimicking the two large banners */
+.hero-section {
+    width: 100%;
+    height: 60vh; /* Viewport height */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-overlay); /* Dark gradient overlay */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: var(--light-text);
+    padding: 0 20px;
+    max-width: 900px;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-section h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.highlight {
+    color: var(--primary-red); /* Highlight words in red */
+}
+
+/* Hero Top Specifics */
+.hero-top {
+    background-image: url("../images/hero-section.webp"); /* Placeholder for "Looking for Blood" image */
+    margin-top: 80px; /* Offset for fixed header */
+}
+
+.search-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 50px;
+    padding: 10px 20px;
+    box-shadow: var(--shadow-medium);
+    margin-top: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.search-form input {
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px 15px;
+    font-size: 1.1rem;
+    color: var(--dark-text);
+    flex-grow: 1;
+}
+
+.search-form .search-btn { /* Specificity for search button */
+    background-color: var(--primary-red);
+    color: var(--light-text);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.search-form .search-btn:hover {
+    background-color: #c22f3b; /* Darker red on hover */
+}
+
+/* Hero Bottom Specifics */
+.hero-bottom {
+    background-image: url("../images/hero-bottom.jpg"); /* Placeholder for "Donate Blood" image */
+    margin-top: -5px; /* Slight overlap for seamless transition */
+    position: relative;
+}
+
+.animated-icon {
+    position: absolute;
+    top: 50%; /* Adjust as needed */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.7)); /* Subtle glow */
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.subscribe-btn {
+    background-color: var(--accent-green); /* Green for donate/subscribe */
+    color: var(--light-text);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 100px;
+}
+
+.subscribe-btn:hover {
+    background-color: #27ae60; /* Darker green on hover */
+    transform: translateY(-3px);
+}
+
+/* Card Sections - General container for scrollable content */
+.card-section {
+    padding: 60px 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--light-grey);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    color: var(--dark-text); /* Black text for section titles */
+    font-weight: 700;
+}
+
+.navigation-arrows button {
+    background-color: var(--secondary-blue); /* Blue arrows */
+    color: var(--light-text);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.navigation-arrows button:hover {
+    background-color: #1a2f4a; /* Darker blue on hover */
+}
+
+.cards-container {
+    display: flex;
+    overflow-x: auto; /* Enable horizontal scrolling */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    gap: 25px; /* Space between cards */
+    padding-bottom: 20px; /* Space for scrollbar */
+    scroll-snap-type: x mandatory; /* Optional: Snap to cards */
+}
+
+/* Hide scrollbar for a cleaner look (optional) */
+.cards-container::-webkit-scrollbar {
+    height: 8px; /* Height of the scrollbar */
+}
+.cards-container::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2); /* Color of the scrollbar thumb */
+    border-radius: 10px; /* Rounded corners for the thumb */
+}
+.cards-container::-webkit-scrollbar-track {
+    background-color: rgba(0, 0, 0, 0.05); /* Color of the scrollbar track */
+}
+
+.card {
+    flex-shrink: 0; /* Prevent cards from shrinking */
+    width: 300px; /* Fixed width for cards */
+    background-color: var(--light-text);
+    border-radius: 15px;
+    box-shadow: var(--shadow-light);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    scroll-snap-align: start; /* Snap to start of card */
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-medium);
+}
+
+.card img {
+    height: 200px; /* Fixed image height */
+    object-fit: cover;
+    display: block;
+    padding-left: 17%;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-body h3 {
+    font-size: 1.3rem;
+    color: var(--dark-text); /* Dark text for card titles */
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.card-body p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.card-meta {
+    font-size: 0.85rem;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-meta i {
+    color: var(--primary-red); /* Icon color */
+}
+
+/* Footer */
+.site-footer {
+    background-color: var(--footer-dark-bg); /* Use the new dark variable for footer background */
+    color: var(--light-text);
+    padding-top: 60px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px 40px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 200px;
+    margin: 20px;
+}
+
+.footer-column h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--light-text);
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+}
+
+.footer-column ul li a:hover {
+    color: var(--primary-red); /* Red on hover */
+}
+
+.copyright-bar { /* Renamed from .nothing */
+    background-color: var(--copyright-dark-bg); /* Use the new darker variable for copyright bar */
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .main-nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .main-nav ul li {
+        margin: 0 15px 10px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.8rem;
+    }
+    .hero-section h2 {
+        font-size: 2.2rem;
+    }
+    .search-form {
+        flex-direction: column;
+        padding: 15px;
+    }
+    .search-form input {
+        width: 100%;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+    .search-form .search-btn {
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+    .cards-container {
+        padding-bottom: 15px;
+    }
+    .card {
+        width: 280px;
+    }
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-column {
+        margin: 15px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        height: 50vh;
+    }
+    .hero-section h1 {
+        font-size: 2.2rem;
+    }
+    .hero-section h2 {
+        font-size: 1.8rem;
+    }
+    .subscribe-btn {
+        font-size: 1rem;
+        padding: 12px 25px;
+    }
+    .section-header {
+        flex-direction: column;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .navigation-arrows {
+        margin-top: 20px;
+    }
+    .card-section {
+        padding: 40px 15px;
+    }
+    .cards-container {
+        /* On small screens, allow cards to be 100% width and stack */
+        /* display: block; remove flex to stack */
+        /* overflow-x: hidden; remove scroll */
+    }
+    .card {
+        width: 90%; /* Make cards almost full width */
+        margin: 0 auto 20px auto; /* Center and add vertical space */
+        scroll-snap-align: none; /* Remove snap for stacked */
+    }
+}
+
+@media (max-width: 480px) {
+    .header-logo {
+        font-size: 1.2rem;
+    }
+    .main-nav ul li {
+        margin: 0 10px 8px;
+        font-size: 0.85rem;
+    }
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+    .hero-section h2 {
+        font-size: 1.5rem;
+    }
+    .search-form input {
+        font-size: 1rem;
+    }
+    .section-title {
+        font-size: 1.5rem;
+    }
+    .navigation-arrows button {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    .card {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+}
